@@ -75,7 +75,10 @@ RUNTIME_OBJECTS := $(COMMON_BUILD)/start.o $(COMMON_BUILD)/newlib_syscalls.o \
 	$(COMMON_BUILD)/ioe.o $(COMMON_BUILD)/klib.o \
 	$(COMMON_BUILD)/libc_shim.o
 APP_OBJECT := $(BUILD_DIR)/$(APP_NAME).o
-DEPFILES := $(RUNTIME_OBJECTS:.o=.d) $(APP_OBJECT:.o=.d)
+ifneq ($(strip $(APP_ASM_SOURCE)),)
+APP_ASM_OBJECT := $(BUILD_DIR)/$(APP_NAME)-asm.o
+endif
+DEPFILES := $(RUNTIME_OBJECTS:.o=.d) $(APP_OBJECT:.o=.d) $(APP_ASM_OBJECT:.o=.d)
 
 # Rebuild objects when compile flags (e.g. TEST_TYPE/INST/UART_BASE) change.
 # The stamp file is only touched when its contents actually differ.
@@ -180,7 +183,7 @@ $(COMMON_STAMP): FORCE | $(COMMON_BUILD)
 
 $(APP_STAMP): FORCE | $(BUILD_DIR)
 	@printf '%s\n' '$(APP_SOURCE)' '$(CPPFLAGS)' '$(CFLAGS)' \
-		'$(CXXFLAGS)' > $@.tmp
+		'$(CXXFLAGS)' $(if $(APP_ASM_SOURCE),'$(APP_ASM_SOURCE)' '$(ASFLAGS)') > $@.tmp
 	@if cmp -s $@.tmp $@; then rm -f $@.tmp; else mv $@.tmp $@; fi
 
 $(RUNTIME_OBJECTS): $(COMMON_STAMP)
@@ -214,8 +217,13 @@ else
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 endif
 
-$(ELF): $(RUNTIME_OBJECTS) $(APP_OBJECT) am/src/platform/mini-virt/linker.ld
-	$(CC) $(LDFLAGS) -o $@ $(RUNTIME_OBJECTS) $(APP_OBJECT) \
+ifneq ($(strip $(APP_ASM_SOURCE)),)
+$(APP_ASM_OBJECT): $(APP_ASM_SOURCE) $(APP_STAMP) | $(BUILD_DIR)
+	$(CC) $(CPPFLAGS) $(ASFLAGS) -c $< -o $@
+endif
+
+$(ELF): $(RUNTIME_OBJECTS) $(APP_OBJECT) $(APP_ASM_OBJECT) am/src/platform/mini-virt/linker.ld
+	$(CC) $(LDFLAGS) -o $@ $(RUNTIME_OBJECTS) $(APP_OBJECT) $(APP_ASM_OBJECT) \
 		-Wl,--start-group -lc -lm -lgcc -Wl,--end-group
 
 $(BIN): $(ELF)
