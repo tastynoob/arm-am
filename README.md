@@ -13,9 +13,12 @@ AArch64 bare-metal AM runtime and small tests for QEMU `mini-virt`
 | `move_elim` | Move-elimination check with a streaming load and unrolled register moves |
 | `throughput` | Instruction-throughput test set (ALU, chained ALU, cmp+branch, scalar/pair L1 load/store); one `.bin` per test, shared build rules and README (`throughput/README.md`) |
 | `mix_width` | Mixed-instruction rename/dispatch throughput with independent interleaved ALU/FP/load/store/branch/mul bodies |
+| `fp_chain` | FMA dependence chains: accumulator, both multiplicand paths, and an independent-FMA throughput control |
+| `fp_mix` | Vector FP class throughput: FADD/FMUL/FMLA alone and in regular pair/triple mixes |
 | `stream_ld` | Streaming load bandwidth over a configurable footprint and pass count |
 | `chain_ld` | Pointer-chasing memory latency over a configurable footprint |
 | `ld_use_st` | Same-line load-use-store RMW chain |
+| `postindex` | Post-index vs explicit-address load throughput (1/4 streams, LDR/LDP) |
 | `mem_test_latency` | Pointer-chasing memory latency test with cache-flush footprint |
 | `mem_test_bw` | Strided/unrolled memory bandwidth test (`mem` or `cache`) |
 | `frontend_test` | Frontend fetch/branch/history/RAS/width tests ported from OpenXiangShan nexus-am `tests/frontendtest` |
