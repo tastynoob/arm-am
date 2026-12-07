@@ -25,6 +25,7 @@ AArch64 bare-metal AM runtime and small tests for QEMU `mini-virt`
 | `br_target_test` | Call, indirect, jump and return branch-target tests |
 | `cond_br_test` | Conditional-branch direction patterns |
 | `mem_dep` | Single-core RAW/WAR memory-dependence violation tests |
+| `mdp_bench` | Teaching MDP microbenchmarks (N2 LPT vs gem5 PHAST/StoreSet) |
 
 An app is a test set.  Every test is one minibench and produces one `.bin`;
 `TEST=<name>` selects a test in any set.  `basic` is simply the app with the
