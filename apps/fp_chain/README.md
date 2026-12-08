@@ -39,11 +39,6 @@ for the 256-FMA bodies.  `mul2_chain` and `indep16` have only 32 FMAs per
 iteration, so loop overhead is a larger fraction of their IPC; normalize per
 FMA when comparing them.
 
-On the current KMHv3 gem5 model the vector FMA latency is one cycle, so
-`acc_chain` and `mul1_chain` report IPC 1.00 while the `indep16` control
-reaches about 4 FMA/cycle.  The dependent tests are still serialized; the
-absolute cycles/FMA is a property of the target core.
-
 ```sh
 make APP=fp_chain TEST=acc_chain run
 make APP=fp_chain run

@@ -19,8 +19,7 @@ the loop body is one chain of 256 dependent MADD instructions.  The setup is
 so a pair adds exactly zero and x0 alternates between -8 and 8.  The chain
 never overflows.
 
-`cycles/MADD = (cycles / ITERS) / 256`.  On a core with a 3-cycle integer
-multiplier this shows about 3 cycles/MADD (IPC about 0.33).
+`cycles/MADD = (cycles / ITERS) / 256`.
 
 ## madd_mul
 
@@ -34,18 +33,6 @@ renamed WAW only.  x30 is also the link register; it is in the clobber list
 and the compiler saves/restores it around the function.
 
 `cycles/op = cycles / (ITERS * 1536)`.
-
-## KMHv3 gem5 data
-
-At `ITERS=1000` on the current model:
-
-| Test | cycles | instret | IPC | Derived |
-| --- | ---: | ---: | ---: | --- |
-| `madd_chain` | 768622 | 258037 | 0.33 | 3.00 cycles/MADD |
-| `madd_mul` | 775040 | 1538048 | 1.98 | 1.98 multiply ops/cycle |
-
-`madd_mul` saturates the model's two IntMult issue ports while the 3-cycle
-MADD latency stays hidden at distance 12.
 
 ```sh
 make APP=int_chain TEST=madd_chain run

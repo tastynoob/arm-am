@@ -37,23 +37,3 @@ make APP=mem_dep TEST=raw_loop_carry gem5-run
 ```
 
 Images: `build/arm64-minivirt/mem_dep/<test>.bin`.
-
-## gem5 counter sanity (KMHv3, 2026-11)
-
-Observed with `--enable-difftest`:
-
-| Test | `mdpUnpredictedViolations` | `mdpPredictedViolations` | Reading |
-| --- | ---: | ---: | --- |
-| `raw_same_addr` | 3 | 0 | easy; cold/warm-up only |
-| `raw_store_pair` | 3 | 0 | easy; cold/warm-up only |
-| `raw_train_flip` | 3 | 0 | training test; predictor handles it |
-| `raw_loop_carry` | 5 | 20003 | **hard/intentional**; sustained violations |
-| `raw_loop_late` | 7 | 1 | delayed address, still easy for the predictor |
-| `war_same_addr` | 4 | 0 | easy; many conflicts, few violations |
-| `war_same_line` | 3 | 0 | easy |
-| `mixed` | 15 | 6 | random mix; low memory violations, branch noise |
-
-`conflictingLoads` is not the violation count: `war_same_addr` has ~100k
-conflicts but only four violations, because the predictor resolves them.
-`raw_loop_carry` is the test that should make the violation counters move;
-the others should stay near the cold/warm-up noise floor.

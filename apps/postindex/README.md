@@ -43,26 +43,6 @@ cycles/load = cycles / (ITERS * loads_per_iteration)
 `BENCH_FORMAT` reports IPC for the whole timed call, including the in-loop
 cursor setup.
 
-## KMHv3 gem5 data
-
-At `ITERS=100000` on the current model:
-
-| Test | cycles | instret | IPC | cycles/load |
-| --- | ---: | ---: | ---: | ---: |
-| `post1` | 1,135,459 | 3,500,030 | 3.08 | 0.355 |
-| `explicit1` | 1,135,641 | 6,700,030 | 5.89 | 0.355 |
-| `post4` | 1,200,242 | 3,800,030 | 3.16 | 0.375 |
-| `explicit4` | 1,190,800 | 7,000,030 | 5.87 | 0.372 |
-| `ldp_post4` | 1,200,242 | 3,800,030 | 3.16 | 0.375 |
-| `postindex_split` | 2,379,753 | 7,400,030 | 3.10 | 0.372 |
-
-`cycles/load` counts load instructions; an LDP moves two words and the split
-body mixes both forms.  On this model the post-index and explicit forms take
-the same cycles: the explicit form just executes 32 extra ADD instructions in
-the spare issue slots, so its IPC is higher but its cycles/load is unchanged.
-A core that cracks the post-index writeback into an extra uop would show a
-difference here.
-
 ```sh
 make APP=postindex TEST=postindex_split run
 make APP=postindex run

@@ -38,24 +38,6 @@ count (64).
 operand setup.  ops/cycle is the body op count divided by the cycles; loop
 control is included in IPC but not in the op count.
 
-## KMHv3 gem5 data
-
-At the defaults above, on the current model:
-
-| Test | cycles | instret | IPC |
-| --- | ---: | ---: | ---: |
-| `fadd` | 1,200,423 | 5,000,042 | 4.16 |
-| `fmul` | 1,200,423 | 5,000,042 | 4.16 |
-| `fmla` | 1,200,423 | 5,000,042 | 4.16 |
-| `add_mul` | 1,200,432 | 5,000,042 | 4.16 |
-| `fmla_add` | 1,200,432 | 5,000,042 | 4.16 |
-| `fmla_mul` | 1,200,432 | 5,000,042 | 4.16 |
-| `fmla_add_mul` | 775,520 | 3,076,041 | 3.96 |
-
-All three classes share one SIMD pipeline in this model, so the seven tests
-are flat at about 4 FP ops/cycle.  A target with separate FADD/FMUL/FMA pipes
-is where the pair and triple mixes can differ.
-
 ```sh
 make APP=fp_mix TEST=fmla_add_mul run
 make APP=fp_mix run
