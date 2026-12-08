@@ -15,6 +15,7 @@ AArch64 bare-metal AM runtime and small tests for QEMU `mini-virt`
 | `mix_width` | Mixed-instruction rename/dispatch throughput with independent interleaved ALU/FP/load/store/branch/mul bodies |
 | `fp_chain` | FMA dependence chains: accumulator, both multiplicand paths, and an independent-FMA throughput control |
 | `fp_mix` | Vector FP class throughput: FADD/FMUL/FMLA alone and in regular pair/triple mixes |
+| `int_chain` | Integer dependence chains: 64-bit MADD chain and MADD/MUL mix |
 | `stream_ld` | Streaming load bandwidth over a configurable footprint and pass count |
 | `chain_ld` | Pointer-chasing memory latency over a configurable footprint |
 | `ld_use_st` | Same-line load-use-store RMW chain |
